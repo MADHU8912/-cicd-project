@@ -6,18 +6,34 @@ on:
       - main
 
 jobs:
+
   build:
     runs-on: ubuntu-latest
+
     steps:
-      - name: Checkout code
+      - name: Checkout Code
         uses: actions/checkout@v4
 
-      - name: Build
+      - name: Build Step
         run: echo "Build Successful"
 
-  deploy:
+  report-of-build:
     needs: build
     runs-on: ubuntu-latest
+
     steps:
-      - name: Deploy
+      - name: Generate Build Report
+        run: |
+          echo "----------------------"
+          echo "BUILD REPORT"
+          echo "Status: SUCCESS"
+          echo "Project: CI/CD Demo"
+          echo "----------------------"
+
+  deploy:
+    needs: report-of-build
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Deploy Step
         run: echo "Deploy Successful"
